@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Football Math: Road to Champion</title>
+<meta name="claude:search" content="Game edukasi sepak bola untuk Matematika Wajib kelas XII tentang statistika dan peluang. Pemain menjadi pelatih yang melewati enam level hingga Grand Final dengan 30 soal berpenghitung waktu. Tampilan stadion hijau, hitam, dan emas ala Football Manager.">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#06150d;--pitch:#0f5a2e;--pitch2:#137a3b;--gold:#f2c14e;--ink:#f4f7f2;--card:rgba(0,0,0,.55);--line:rgba(255,255,255,.18);--bad:#e5484d;--ok:#3ddc84;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root:not([data-theme=light]){color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;font:16px/1.55 Barlow,system-ui,sans-serif;color:var(--ink);background:var(--bg);min-height:100vh;background-image:radial-gradient(ellipse at 15% 0,rgba(255,244,190,.28),transparent 40%),radial-gradient(ellipse at 85% 0,rgba(255,244,190,.28),transparent 40%),repeating-linear-gradient(90deg,var(--pitch) 0 60px,var(--pitch2) 60px 120px);background-blend-mode:normal;background-attachment:fixed}
+body::before{content:"";position:fixed;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.75),rgba(0,0,0,.45) 40%,rgba(0,0,0,.8));z-index:-1}
+h1,h2,h3,.big{font-family:"Barlow Condensed",Impact,sans-serif;font-weight:800;margin:0;letter-spacing:.5px}
+.wrap{max-width:860px;margin:0 auto;padding:18px}
+.scr{display:none;animation:in .45s ease}.scr.on{display:block}
+@keyframes in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px;margin:12px 0;backdrop-filter:blur(6px)}
+.btn{display:block;width:100%;font:800 20px "Barlow Condensed",Impact,sans-serif;letter-spacing:1px;padding:14px;margin:10px 0;border-radius:10px;border:2px solid var(--gold);background:rgba(0,0,0,.5);color:var(--gold);cursor:pointer;transition:.2s}
+.btn:hover,.btn:focus-visible{background:var(--gold);color:#111;outline:none}
+.btn.pri{background:var(--gold);color:#111}.btn.sm{display:inline-block;width:auto;padding:8px 16px;font-size:16px}
+.hero{text-align:center;padding:9vh 0 3vh}
+.hero h1{font-size:clamp(40px,10vw,84px);line-height:.95;color:var(--gold);text-shadow:0 4px 24px #000}
+.hero p{font-size:18px;opacity:.9;margin:14px 0 26px}
+.ball{font-size:64px;display:inline-block;animation:roll 3s linear infinite}
+@keyframes roll{to{transform:translateX(0) rotate(360deg)}}
+.menu{max-width:380px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.score{background:#000;border:2px solid var(--gold);border-radius:8px;padding:4px 14px;font:800 26px "Barlow Condensed",sans-serif;color:var(--gold);min-width:90px;text-align:center}
+.bar{height:10px;background:rgba(255,255,255,.15);border-radius:6px;overflow:hidden;margin:8px 0}
+.bar i{display:block;height:100%;background:var(--gold);transition:width .5s}
+.tm i{background:var(--ok)}
+.opt{display:block;width:100%;text-align:left;padding:12px 14px;margin:8px 0;border-radius:10px;border:1px solid var(--line);background:rgba(0,0,0,.45);color:var(--ink);font:inherit;cursor:pointer;transition:.15s}
+.opt:hover:not(:disabled){border-color:var(--gold)}
+.opt.ok{background:rgba(61,220,132,.3);border-color:var(--ok)}.opt.no{background:rgba(229,72,77,.3);border-color:var(--bad)}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--line);padding:6px 10px;text-align:center}th{color:var(--gold)}
+.chart{display:flex;gap:14px;align-items:flex-end;height:120px;padding:6px 0}.chart div{flex:1;text-align:center;font-size:13px}.chart b{display:block;background:linear-gradient(var(--gold),#a67c1d);border-radius:4px 4px 0 0;margin-bottom:2px}.chart .r b{background:linear-gradient(#fff,#8a9a8f)}
+.fb{padding:10px 14px;border-radius:10px;margin-top:10px;display:none}.fb.ok{background:rgba(61,220,132,.2);display:block}.fb.no{background:rgba(229,72,77,.2);display:block}
+.lv{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;margin:8px 0;border:1px solid var(--line);border-radius:10px;background:var(--card);cursor:pointer;color:var(--ink);width:100%;font:inherit;text-align:left}
+.lv:disabled{opacity:.4;cursor:not-allowed}
+details{border:1px solid var(--line);border-radius:10px;margin:8px 0;background:var(--card)}summary{padding:12px 14px;cursor:pointer;font:800 20px "Barlow Condensed",sans-serif;color:var(--gold)}details div{padding:0 14px 12px}
+.f{background:#000;border-left:4px solid var(--gold);padding:6px 12px;margin:8px 0;font-family:ui-monospace,monospace}
+.tabs{display:flex;gap:8px}.tabs .btn{margin:6px 0}
+.big{font-size:54px;color:var(--gold);text-align:center}.mid{text-align:center}
+textarea{width:100%;min-height:70px;border-radius:8px;border:1px solid var(--line);background:rgba(0,0,0,.5);color:var(--ink);font:inherit;padding:8px}
+#pause{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;z-index:9;align-items:center;justify-content:center}#pause.on{display:flex}
+.cf{position:fixed;top:-20px;width:10px;height:16px;z-index:8;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
+.rv{border-bottom:1px solid var(--line);padding:8px 0;font-size:15px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style></head><body><div class="wrap">
+
+<section id="menu" class="scr on"><div class="hero"><div class="ball">⚽</div><h1>FOOTBALL MATH:<br>ROAD TO CHAMPION</h1><p>Analyze the Game, Master the Numbers, Become the Champion.</p></div>
+<div class="menu"><button class="btn pri" onclick="go('levels')">PLAY GAME</button><button class="btn" onclick="go('train')">TRAINING CENTER</button><button class="btn" onclick="go('how')">HOW TO PLAY</button><button class="btn" onclick="go('set')">SETTINGS</button></div></section>
+
+<section id="how" class="scr"><h2>HOW TO PLAY</h2><div class="card">Kamu adalah pelatih. Lewati 6 pertandingan menuju Grand Final.<br>• Tiap level punya 5 soal, 4 pilihan, waktu 30 detik.<br>• Jawaban benar = 10 poin, salah = 0 poin.<br>• Butuh minimal 3 benar untuk lolos ke level berikutnya.<br>• Belajar dulu di Training Center agar lebih mudah.<br>• Tombol Jeda menghentikan timer. Progres tersimpan selama sesi.<br>• Medali: Bronze ≥40%, Silver ≥60%, Gold ≥75%, Champion Trophy ≥90%.</div><button class="btn sm" onclick="go('menu')">← MENU</button></section>
+
+<section id="set" class="scr"><h2>SETTINGS</h2><div class="card"><label><input type="checkbox" id="snd" checked> Efek suara aktif</label></div><button class="btn" onclick="resetP()">RESET PROGRES</button><button class="btn sm" onclick="go('menu')">← MENU</button></section>
+
+<section id="train" class="scr"><h2>TRAINING CENTER</h2><div class="tabs"><button class="btn sm" onclick="tab('st')">STATISTIKA</button><button class="btn sm" onclick="tab('pl')">PELUANG</button></div>
+<div id="st">
+<details open><summary>1. Pengertian Statistika</summary><div>Statistika adalah ilmu yang mempelajari cara mengumpulkan, mengolah, menyajikan, menganalisis, dan menginterpretasikan data. Dalam sepak bola: data gol, assist, kemenangan, kekalahan, dan tembakan pemain.</div></details>
+<details><summary>2. Mean (Rata-rata)</summary><div>Nilai rata-rata sekumpulan data.<div class="f">x̄ = Σx / n</div>x̄ = rata-rata, Σx = jumlah seluruh data, n = banyak data.<br><b>Contoh:</b> gol 2, 1, 3, 0, 4 → (2+1+3+0+4)/5 = 10/5 = 2. Rata-rata 2 gol per pertandingan.</div></details>
+<details><summary>3. Median</summary><div>Nilai tengah data yang sudah diurutkan.<div class="f">n ganjil: Me = data ke-(n+1)/2<br>n genap: Me = (data ke-n/2 + data ke-(n/2+1))/2</div><b>Contoh:</b> 1, 3, 2, 5, 4 → urut 1, 2, 3, 4, 5 → Me = 3.</div></details>
+<details><summary>4. Modus</summary><div>Nilai yang paling sering muncul.<br><b>Contoh:</b> 2, 1, 2, 3, 2, 1 → modus = 2 (muncul 3 kali).</div></details>
+<details><summary>5. Jangkauan (Range)</summary><div><div class="f">R = Xmax − Xmin</div><b>Contoh:</b> 1, 2, 3, 5, 7 → R = 7 − 1 = 6.</div></details>
+<details><summary>6. Kuartil</summary><div>Kuartil membagi data terurut menjadi empat bagian sama banyak: Q1 (bawah), Q2 (tengah = median), Q3 (atas).<br>Langkah (data tunggal): urutkan data, cari Q2, lalu Q1 = median separuh bawah dan Q3 = median separuh atas (data median ikut diabaikan jika n ganjil).<br><b>Contoh:</b> gol 1, 2, 3, 4, 5, 6, 7 → Q2 = 4; bawah 1, 2, 3 → Q1 = 2; atas 5, 6, 7 → Q3 = 6. Jangkauan interkuartil = Q3 − Q1 = 4.</div></details>
+<details><summary>7. Penyajian Data</summary><div>• <b>Tabel distribusi frekuensi:</b> mencatat banyak pertandingan untuk tiap jumlah gol.<br>• <b>Diagram batang:</b> membandingkan gol tiap klub.<br>• <b>Diagram garis:</b> tren gol dari pekan ke pekan.<br>• <b>Diagram lingkaran:</b> persentase menang/seri/kalah; sudut juring = persentase × 360°.<br>• <b>Histogram:</b> data berkelompok, mis. umur pemain 17–20, 21–24, dst., batang saling menempel.</div></details></div>
+
+<div id="pl" style="display:none">
+<details open><summary>1. Pengertian Peluang</summary><div>Peluang adalah ukuran kemungkinan terjadinya suatu kejadian (nilai 0 sampai 1). <i>Catatan: contoh di sini memakai model sederhana; data historis tidak otomatis sama dengan peluang matematis yang semua hasilnya sama mungkin.</i></div></details>
+<details><summary>2. Ruang Sampel</summary><div>Percobaan: kegiatan yang hasilnya dicatat. Titik sampel: satu hasil. Ruang sampel (S): himpunan semua hasil. Kejadian: himpunan bagian dari S.<br><b>Contoh model sederhana:</b> S = {Menang, Seri, Kalah}.</div></details>
+<details><summary>3. Peluang Suatu Kejadian</summary><div><div class="f">P(A) = n(A) / n(S)</div>n(A) = hasil yang mendukung A, n(S) = semua hasil yang mungkin.<br><b>Contoh:</b> 10 hasil sama mungkin: 5 menang, 3 seri, 2 kalah → P(menang) = 5/10 = 50%.</div></details>
+<details><summary>4. Frekuensi Harapan</summary><div><div class="f">Fh = P(A) × n</div><b>Contoh:</b> P(menang) = 0,6 dalam 10 laga → Fh = 0,6 × 10 = 6 kemenangan.</div></details>
+<details><summary>5. Peluang Komplemen</summary><div><div class="f">P(Aᶜ) = 1 − P(A)</div><b>Contoh:</b> P(menang) = 0,7 → P(tidak menang) = 0,3 = 30%.</div></details>
+<details><summary>6. Kejadian Majemuk</summary><div>• <b>Saling lepas:</b> P(A∪B) = P(A) + P(B).<br>• <b>Tidak saling lepas:</b> P(A∪B) = P(A) + P(B) − P(A∩B).<br>• <b>Saling bebas:</b> P(A∩B) = P(A) × P(B).<br>• <b>Bersyarat:</b> P(A|B) = P(A∩B) / P(B).<br><b>Contoh saling bebas:</b> dua pemain menendang penalti dengan peluang gol 0,8 dan 0,5 → keduanya gol = 0,8 × 0,5 = 0,4 (asumsi tendangan tidak saling memengaruhi).</div></details></div>
+<button class="btn sm" onclick="go('menu')">← MENU</button></section>
+
+<section id="levels" class="scr"><h2>PILIH PERTANDINGAN</h2><div class="top"><span>Total poin</span><span class="score" id="tot">0</span></div><div id="lvl"></div><button class="btn sm" onclick="go('menu')">← MENU</button></section>
+
+<section id="quiz" class="scr"><div class="top"><h3 id="qh"></h3><span class="score" id="qs">0</span></div>
+<div class="bar"><i id="pg"></i></div><div class="top"><span id="qn"></span><span><b id="tx">30</b>s <button class="btn sm" style="margin:0" onclick="pause(1)">JEDA</button></span></div>
+<div class="bar tm"><i id="tb" style="width:100%"></i></div><div class="card" id="dat"></div><div class="card"><h3 id="qt" style="font-size:24px"></h3><div id="ops"></div><div class="fb" id="fb"></div><button class="btn pri" id="nx" style="display:none" onclick="next()">LANJUT</button></div>
+<button class="btn sm" onclick="if(confirm('Keluar ke menu? Level ini diulang dari awal.')){stop();go('levels')}">← KELUAR</button></section>
+
+<section id="res" class="scr"></section>
+
+<section id="vic" class="scr"><div class="mid"><div class="big" id="vm">🏆</div><h1 id="vt" style="font-size:44px;color:var(--gold)"></h1><p id="vs"></p></div><div class="card" id="vd"></div><button class="btn pri" onclick="go('ref')">POST MATCH INTERVIEW</button><button class="btn" onclick="go('menu')">MENU UTAMA</button></section>
+
+<section id="ref" class="scr"><h2>POST MATCH INTERVIEW</h2><div id="rq"></div><button class="btn pri" onclick="subR()">SUBMIT REFLECTION</button><div class="card" id="thx" style="display:none">Terima kasih, Coach! Refleksimu sudah tersimpan. Kerja bagus; teruslah berlatih membaca data dan menghitung peluang.</div><button class="btn sm" onclick="go('menu')">← MENU</button></section>
+</div>
+<div id="pause"><div class="mid"><h1 style="color:var(--gold)">GAME DIJEDA</h1><button class="btn pri" onclick="pause(0)">LANJUTKAN</button></div></div>
+
+<script>
+const T=(a,r)=>'<table><tr>'+a.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+r.map(x=>'<tr>'+x.map(y=>'<td>'+y+'</td>').join('')+'</tr>').join('')+'</table>';
+const LV=[
+{n:"Level 1 – Player Statistics",d:T(["Pemain","Gol"],[["Player A",2],["Player B",4],["Player C",3],["Player D",1],["Player E",5]]),q:[
+["Mean gol kelima pemain (A–E) adalah …",["2","3","4","15"],1,"Σx = 2+4+3+1+5 = 15, n = 5, mean = 15/5 = 3."],
+["Median gol kelima pemain adalah …",["3","2","4","5"],0,"Urut: 1, 2, 3, 4, 5. Data ke-3 = 3."],
+["Jangkauan data gol kelima pemain adalah …",["3","4","5","6"],1,"R = 5 − 1 = 4."],
+["Player F mencetak 6 gol dan bergabung. Mean enam pemain menjadi …",["3","4","3,5","4,2"],2,"Σx = 15 + 6 = 21; 21/6 = 3,5."],
+["Gol per laga sebuah tim: 2, 1, 2, 3, 2, 1, 3, 2. Modusnya adalah …",["3","1","2","4"],2,"Angka 2 muncul 4 kali, paling sering."]]},
+{n:"Level 2 – Match Analysis",d:'<div class="chart"><div><b style="height:60px"></b>G1:2</div><div><b style="height:90px"></b>G2:3</div><div><b style="height:30px"></b>G3:1</div><div><b style="height:120px"></b>G4:4</div><div><b style="height:150px;margin-top:-30px"></b>G5:5</div><div class="r"><b style="height:30px"></b>R1:1</div><div class="r"><b style="height:90px"></b>R2:3</div><div class="r"><b style="height:60px"></b>R3:2</div><div class="r"><b style="height:90px"></b>R4:3</div><div class="r"><b style="height:30px"></b>R5:1</div></div><small>Emas = Garuda FC (G), putih = Rimba FC (R). Gol di 5 laga.</small>',q:[
+["Garuda FC: 2, 3, 1, 4, 5 gol. Rimba FC: 1, 3, 2, 3, 1 gol. Klub dengan rata-rata lebih tinggi dan selisihnya …",["Garuda, selisih 1","Rimba, selisih 1","Garuda, selisih 2","Sama"],0,"Garuda 15/5 = 3; Rimba 10/5 = 2. Garuda unggul 1."],
+["Data gol: 2, 4, 6, 8, 10, 12, 14. Nilai Q1 adalah …",["2","4","6","8"],1,"Median = 8. Separuh bawah 2, 4, 6 → Q1 = 4."],
+["Dari data yang sama (2…14), jangkauan interkuartil adalah …",["8","10","12","6"],0,"Q3 = median 10, 12, 14 = 12. Q3 − Q1 = 12 − 4 = 8."],
+["Diagram batang gol 4 laga: 2, 5, 3, 4. Rata-rata gol per laga adalah …",["3","4","3,5","14"],2,"Σx = 14, n = 4, mean = 3,5."],
+["Rimba FC (5 laga, mean 2) mencetak 5 gol di laga keenam. Mean barunya …",["2,5","3","2","2,75"],0,"Total 10 + 5 = 15; 15/6 = 2,5."]]},
+{n:"Level 3 – Team Performance",d:T(["Menang","Seri","Kalah","Total"],[[12,5,3,20]]),q:[
+["Garuda FC 20 laga: 12 menang, 5 seri, 3 kalah. Peluang menang (frekuensi relatif) adalah …",["1/4","3/5","1/2","3/4"],1,"12/20 = 3/5."],
+["Peluang seri Garuda FC adalah …",["1/4","1/5","3/20","1/2"],0,"5/20 = 1/4."],
+["Peluang kalah Garuda FC adalah …",["0,3","0,25","0,15","0,2"],2,"3/20 = 0,15."],
+["Peluang Garuda FC tidak kalah (komplemen dari kalah) adalah …",["3/20","17/20","12/20","9/10"],1,"1 − 3/20 = 17/20 = 85%."],
+["Dengan peluang menang 3/5, frekuensi harapan menang dalam 15 laga adalah …",["12","10","6","9"],3,"Fh = 3/5 × 15 = 9."]]},
+{n:"Level 4 – Quarter Final",d:"Soal tingkat menengah: statistika dan peluang.",q:[
+["Mean 5 data adalah 7. Jika ditambah data 13, mean baru adalah …",["7","8","9","10"],1,"Σ = 35; (35+13)/6 = 8."],
+["Peluang menang 0,5 dan seri 0,3. Peluang kalah adalah …",["0,2","0,3","0,8","0,5"],0,"1 − (0,5 + 0,3) = 0,2."],
+["Peluang striker mencetak gol penalti 0,8. Dari 25 tendangan, harapan golnya …",["16","20","18","25"],1,"Fh = 0,8 × 25 = 20."],
+["Dua pemain menendang bebas. Peluang gol A 0,6 dan B 0,5 (saling bebas). Peluang keduanya gol …",["1,1","0,3","0,55","0,1"],1,"0,6 × 0,5 = 0,3."],
+["Data: 2, 4, 5, 7, 8, 10. Median adalah …",["5","6","7","6,5"],1,"n genap: (5 + 7)/2 = 6."]]},
+{n:"Level 5 – Semi Final",d:"Soal gabungan tingkat sulit.",q:[
+["Mean gol 5 pemain adalah 6. Satu pemain keluar, mean 4 pemain sisanya 5. Gol pemain yang keluar …",["8","9","10","11"],2,"Total 30; sisa 4 × 5 = 20; yang keluar 10."],
+["Tim A (10 pemain) mean 7 gol, tim B (15 pemain) mean 12. Mean gabungan …",["9,5","10","9","10,5"],1,"(70 + 180)/25 = 10."],
+["P(gol babak 1) = 0,5; P(gol babak 2) = 0,4; P(keduanya) = 0,2. P(gol di salah satu babak) …",["0,9","0,7","0,8","0,6"],1,"0,5 + 0,4 − 0,2 = 0,7."],
+["Peluang menang 0,45 dan seri 0,25. Dalam 40 laga, harapan tidak kalah …",["18","10","28","30"],2,"P(tidak kalah) = 0,7; Fh = 0,7 × 40 = 28."],
+["Data 5, x, 7, 9, 4 punya mean 6. Median data tersebut adalah …",["4","5","6","7"],1,"Σ = 30 → x = 5. Urut 4, 5, 5, 7, 9 → median 5."]]},
+{n:"Level 6 – Grand Final",d:"🏟️ GRAND FINAL! Stadion penuh penonton. Gabungan seluruh materi.",q:[
+["Data: 2, 3, 3, 4, 5, 5, 5, 7. Median adalah …",["4","4,5","5","3,5"],1,"n = 8: (data ke-4 + ke-5)/2 = (4 + 5)/2 = 4,5."],
+["Dari data yang sama, jangkauan interkuartil adalah …",["2","3","4","5"],0,"Q1 = (3+3)/2 = 3; Q3 = (5+5)/2 = 5; selisih 2."],
+["Tiga penalti, peluang gol tiap tendangan 1/2 (saling bebas). Peluang tepat dua gol …",["1/8","3/8","1/2","1/3"],1,"3 × (1/2)³ = 3/8."],
+["Peluang gol A 0,6 dan B 0,5 (saling bebas). Peluang minimal satu gol …",["0,3","1,1","0,9","0,8"],3,"1 − (0,4 × 0,5) = 0,8."],
+["Diagram lingkaran 40 laga: 20% kalah. Sudut juring kalah …",["54°","72°","90°","108°"],1,"20% × 360° = 72°."]]}];
+const RQ=["Apa yang kamu pelajari dari game ini?","Apakah kamu memahami cara menghitung mean, median, dan modus?","Bagaimana cara membaca dan menginterpretasikan data statistik?","Apakah kamu memahami konsep peluang suatu kejadian?","Bagian materi mana yang paling sulit?","Bagaimana statistika dan peluang dapat digunakan untuk menganalisis pertandingan sepak bola?"];
+const $=id=>document.getElementById(id);let mem={};
+const ld=()=>{try{const v=sessionStorage.getItem('fm');if(v)return JSON.parse(v)}catch(e){}return mem.s||null};
+let S=ld()||{a:[],r:[]};
+const sv=()=>{mem.s=S;try{sessionStorage.setItem('fm',JSON.stringify(S))}catch(e){}};
+let cur,tm,tl,paused=false,ac;
+function go(id){stop();document.querySelectorAll('.scr').forEach(s=>s.classList.remove('on'));$(id).classList.add('on');window.scrollTo(0,0);if(id=='levels')drawL();if(id=='ref')drawR()}
+function tab(t){$('st').style.display=t=='st'?'':'none';$('pl').style.display=t=='pl'?'':'none'}
+const corr=l=>S.a[l]?S.a[l].filter((x,i)=>x===LV[l].q[i][2]).length:0;
+const pass=l=>S.a[l]&&corr(l)>=3;
+const total=()=>LV.reduce((t,_,l)=>t+corr(l)*10,0);
+function beep(ok){if(!$('snd').checked)return;try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain();o.connect(g);g.connect(ac.destination);o.type=ok?'sine':'sawtooth';o.frequency.value=ok?660:160;g.gain.setValueAtTime(.15,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+(ok?.35:.5));o.start();o.stop(ac.currentTime+.5)}catch(e){}}
+function drawL(){$('tot').textContent=total();$('lvl').innerHTML=LV.map((L,l)=>{const open=l==0||pass(l-1);return`<button class="lv" ${open?'':'disabled'} onclick="play(${l})"><span><b>${open?'⚽':'🔒'} ${L.n}</b></span><span>${S.a[l]?corr(l)*10+' poin '+(pass(l)?'✅':'🔁'):'—'}</span></button>`}).join('')}
+function play(l){cur={l,i:0,a:[]};$('qh').textContent=LV[l].n;go('quiz');$('dat').innerHTML=LV[l].d;show()}
+function show(){const q=LV[cur.l].q[cur.i];$('qn').textContent='Soal '+(cur.i+1)+' / 5';$('pg').style.width=cur.i/5*100+'%';$('qs').textContent=cur.a.filter((x,i)=>x===LV[cur.l].q[i][2]).length*10;$('qt').textContent=q[0];$('fb').className='fb';$('nx').style.display='none';
+$('ops').innerHTML=q[1].map((o,i)=>`<button class="opt" onclick="pick(${i})"><b>${'ABCD'[i]}.</b> ${o}</button>`).join('');cur.done=false;tl=30;tick();clearInterval(tm);tm=setInterval(()=>{if(paused)return;tl--;tick();if(tl<=0)pick(-1)},1000)}
+function tick(){$('tx').textContent=tl;$('tb').style.width=tl/30*100+'%';$('tb').style.background=tl<=10?'var(--bad)':'var(--ok)'}
+function pick(i){if(cur.done)return;cur.done=true;clearInterval(tm);const q=LV[cur.l].q[cur.i];cur.a.push(i);const ok=i===q[2];beep(ok);
+document.querySelectorAll('.opt').forEach((b,k)=>{b.disabled=true;if(k==q[2])b.classList.add('ok');else if(k==i)b.classList.add('no')});
+$('fb').className='fb '+(ok?'ok':'no');$('fb').innerHTML=(ok?'⚽ GOL! Jawaban benar, +10 poin.':(i<0?'⏱️ Waktu habis, +0 poin.':'🟨 Belum tepat, +0 poin.'))+'<br><b>Pembahasan:</b> '+q[3];
+if(ok)$('qs').textContent=+$('qs').textContent+10;
+$('nx').style.display='block';$('nx').textContent=cur.i==4?'LIHAT HASIL PERTANDINGAN':'LANJUT'}
+function next(){if(cur.i==4)return fin();cur.i++;show()}
+function stop(){clearInterval(tm);paused=false;$('pause').classList.remove('on')}
+function pause(p){paused=!!p;$('pause').classList.toggle('on',paused)}
+function fin(){const l=cur.l;S.a[l]=cur.a;sv();const c=corr(l),p=c>=3;
+$('res').innerHTML=`<div class="mid"><h2>FULL TIME</h2><div class="score" style="display:inline-block;font-size:40px;margin:10px">${LV[l].n.split(' – ')[0]} ${c*10} : ${p?'0':'—'}</div><p>${LV[l].n}</p></div>
+<div class="card"><table><tr><th>Skor</th><th>Benar</th><th>Salah</th><th>Akurasi</th></tr><tr><td>${c*10}</td><td>${c}</td><td>${5-c}</td><td>${c*20}%</td></tr></table><div class="bar" style="margin-top:12px"><i style="width:${c*20}%"></i></div><p>${p?'🏁 Menang! Kamu lolos ke tahap berikutnya.':'❌ Kamu kalah. Butuh minimal 3 benar untuk lolos.'}</p></div>
+<div class="card"><h3>Pembahasan</h3>${LV[l].q.map((q,i)=>`<div class="rv">${cur.a[i]===q[2]?'✅':'❌'} <b>${i+1}. ${q[0]}</b><br>Jawabanmu: ${cur.a[i]>=0?q[1][cur.a[i]]:'(waktu habis)'} | Kunci: ${q[1][q[2]]}<br><i>${q[3]}</i></div>`).join('')}</div>`+
+(p&&l<5?`<button class="btn pri" onclick="play(${l+1})">LANJUT KE ${LV[l+1].n.split(' – ')[0].toUpperCase()}</button>`:'')+(p&&l==5?`<button class="btn pri" onclick="vic()">MASUK KE PODIUM 🏆</button>`:'')+(!p?`<button class="btn pri" onclick="play(${l})">ULANGI LEVEL</button>`:'')+`<button class="btn" onclick="go('levels')">PILIH LEVEL</button>`;
+go('res');}
+function medal(pc){return pc>=90?['🏆','CHAMPION TROPHY']:pc>=75?['🥇','GOLD MEDAL']:pc>=60?['🥈','SILVER MEDAL']:pc>=40?['🥉','BRONZE MEDAL']:['⚽','TANPA MEDALI']}
+function vic(){const t=total(),pc=Math.round(t/3),m=medal(pc),w=LV.every((_,l)=>S.a[l]);
+$('vm').textContent=m[0];$('vt').textContent=m[1];$('vs').textContent='Selamat Coach! Timmu menjuarai turnamen.';
+$('vd').innerHTML=`<table><tr><th>Total poin</th><th>Benar</th><th>Salah</th><th>Keberhasilan</th></tr><tr><td>${t}/300</td><td>${t/10}</td><td>${30-t/10}</td><td>${pc}%</td></tr></table><p class="mid">${LV.map((L,l)=>L.n.split(' – ')[0]+': '+corr(l)*10).join(' · ')}</p>`;go('vic');
+for(let i=0;i<70;i++){const c=document.createElement('i');c.className='cf';c.style.left=Math.random()*100+'vw';c.style.background=['#f2c14e','#fff','#3ddc84'][i%3];c.style.animationDuration=2+Math.random()*3+'s';document.body.appendChild(c);setTimeout(()=>c.remove(),5500)}}
+function drawR(){$('rq').innerHTML=RQ.map((q,i)=>`<div class="card"><b>${i+1}. ${q}</b><textarea id="r${i}">${(S.r[i]||'').replace(/</g,'&lt;')}</textarea></div>`).join('')}
+function subR(){S.r=RQ.map((_,i)=>$('r'+i).value);sv();$('thx').style.display='block';beep(true)}
+function resetP(){S={a:[],r:[]};sv();alert('Progres direset.')}
+</script></body></html>
